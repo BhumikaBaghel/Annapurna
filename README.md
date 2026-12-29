@@ -106,9 +106,9 @@ Annapurna/
 
 ### Backend (`backend\.env`)
 
-If `backend\.env` does not exist yet, copy `backend\.env.example`:
+If `backend\.env` does not exist yet, copy `backend\.env.example` (from the project root):
 ```cmd
-cd c:\Users\Bhumi\Annapurna\backend
+cd backend
 copy .env.example .env
 ```
 
@@ -130,9 +130,9 @@ CORS_ORIGINS=http://localhost:3000,http://127.0.0.1:3000
 
 ### Frontend (`frontend\.env.local`)
 
-If `frontend\.env.local` does not exist yet, copy `frontend\.env.local.example`:
+If `frontend\.env.local` does not exist yet, copy `frontend\.env.local.example` (from the project root):
 ```cmd
-cd c:\Users\Bhumi\Annapurna\frontend
+cd frontend
 copy .env.local.example .env.local
 ```
 
@@ -150,11 +150,11 @@ NEXT_PUBLIC_GOOGLE_MAPS_EMBED_KEY=
 
 ## 5. Backend Setup & Startup (FastAPI)
 
-Open a **Windows Command Prompt (`cmd.exe`)** window:
+Open a **Windows Command Prompt (`cmd.exe`)** window at the `Annapurna` project root:
 
 ### First-Time Setup
 ```cmd
-cd c:\Users\Bhumi\Annapurna\backend
+cd backend
 python -m venv .venv
 .venv\Scripts\python -m pip install -r requirements.txt
 ```
@@ -162,7 +162,7 @@ python -m venv .venv
 
 ### Start the Backend Server (Every Run)
 ```cmd
-cd c:\Users\Bhumi\Annapurna\backend
+cd backend
 .venv\Scripts\uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 ```
 
@@ -178,17 +178,17 @@ Verify the backend is live:
 
 ## 6. Frontend Setup & Startup (Next.js)
 
-Open a **second Windows Command Prompt (`cmd.exe`)** window (keep the backend running in the first window):
+Open a **second Windows Command Prompt (`cmd.exe`)** window at the `Annapurna` project root (keep the backend running in the first window):
 
 ### First-Time Setup
 ```cmd
-cd c:\Users\Bhumi\Annapurna\frontend
+cd frontend
 npm install
 ```
 
 ### Start the Frontend Dev Server (Every Run)
 ```cmd
-cd c:\Users\Bhumi\Annapurna\frontend
+cd frontend
 npm run dev
 ```
 > **Note:** `npm run dev` automatically runs a `predev` step that clears any stale `.next` cache before launching `next dev --turbopack` on port `3000`.
@@ -250,23 +250,23 @@ Final status is **GREEN** only if **both** the deterministic table below **and**
 
 ## 10. Automated Tests & Production Build
 
-Run all commands in **Command Prompt (`cmd.exe`)**:
+Run all commands in **Command Prompt (`cmd.exe`)** from the `Annapurna` project root:
 
 ```cmd
 :: Run backend unit & API test suite (8 tests)
-cd c:\Users\Bhumi\Annapurna\backend
+cd backend
 .venv\Scripts\python -m pytest -v
 ```
 
 ```cmd
 :: Run frontend TypeScript check
-cd c:\Users\Bhumi\Annapurna\frontend
+cd frontend
 npx tsc --noEmit
 ```
 
 ```cmd
 :: Create optimized Next.js production build & run production server
-cd c:\Users\Bhumi\Annapurna\frontend
+cd frontend
 npm run build
 npm run start
 ```
@@ -278,7 +278,7 @@ npm run start
 - **Zero Setup Required**: SQLite is built into Python, and `backend\annapurna.db` is created and seeded automatically when FastAPI starts.
 - **Inspecting Tables in DBeaver (Optional)**:
   1. Open DBeaver → **New Database Connection** → choose **SQLite**.
-  2. Click **Browse...** and select `c:\Users\Bhumi\Annapurna\backend\annapurna.db`.
+  2. Click **Browse...** and select `<project-root>\backend\annapurna.db`.
   3. Click **Finish** to browse `drop_points`, `donations`, and `delivery_trail_points`.
 - **Resetting Local Data**: Stop the backend server, delete `backend\annapurna.db`, and restart Uvicorn to recreate a clean database with the 5 default hubs.
 
